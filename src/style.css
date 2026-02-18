@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-navy antialiased;
+    background-color: #FAF7F0;
+  }
+
+  ::selection {
+    @apply bg-gold/20 text-navy;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B1F4A;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold rounded-full;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-gold-gradient text-navy font-semibold
+           px-7 py-3.5 rounded-xl transition-all duration-200
+           shadow-gold-glow hover:scale-[1.03] hover:shadow-lg active:scale-100;
+  }
+
+  .btn-ghost-light {
+    @apply inline-flex items-center gap-2 border border-white/25 text-white font-medium
+           px-7 py-3.5 rounded-xl transition-all duration-200
+           hover:bg-white/10 hover:border-white/50 active:scale-[0.98];
+  }
+
+  .btn-ghost-dark {
+    @apply inline-flex items-center gap-2 border border-navy/15 text-navy font-medium
+           px-7 py-3.5 rounded-xl transition-all duration-200
+           hover:bg-navy/5 hover:border-navy/30 active:scale-[0.98];
+  }
+
+  .section-tag {
+    @apply inline-flex items-center gap-2.5 text-gold font-semibold
+           text-xs tracking-[0.14em] uppercase mb-3;
+  }
+
+  .section-tag::before {
+    content: '';
+    @apply block w-6 h-0.5 bg-gold rounded-full;
+  }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-bold leading-[1.15];
+  }
+
+  .card-base {
+    @apply bg-white rounded-2xl border border-navy/[0.07]
+           transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  .reveal {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+  }
+
+  .reveal.visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 60px rgba(201,146,26,0.2);
+  }
+}
